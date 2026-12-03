@@ -1,0 +1,15 @@
+name: check
+on: [pull_request, merge_group]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ "${{ github.event_name }}" = merge_group ] && [ -f QUEUE_FAIL ]; then
+            echo "::error::QUEUE_FAIL is set: the merge group fails on purpose"
+            exit 1
+          fi
